@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>꿈을 디자인하는 초등교사 송현서의 교실</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        classroom: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            500: '#f59e0b', // 따뜻한 햇살 옐로우
+                            600: '#d97706',
+                            green: '#1b4332', // 칠판 초록색
+                            board: '#143424', // 어두운 칠판색
+                            chalk: '#f3f4f6'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Pretendard', 'Nanum Gothic', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800&family=Single+Day&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .title-font {
+            font-family: 'Single Day', cursive, sans-serif;
+        }
+        
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #fcd34d;
+            border-radius: 4px;
+        }
+
+        /* 칠판 분필 느낌 폰트 그림자 효과 */
+        .chalk-text {
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.4), 0 0 5px rgba(255,255,255,0.2);
+        }
+
+        /* 따뜻한 종이 질감 모피즘 */
+        .paper-morphism {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 2px dashed #fcd34d;
+        }
+        
+        .dark .paper-morphism {
+            background: rgba(20, 52, 36, 0.9);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-amber-50/30 text-slate-800 dark:bg-emerald-950 dark:text-amber-50 transition-colors duration-500 font-sans antialiased">
+
+    <!-- Navigation Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 paper-morphism border-b h-16 flex items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto w-full flex items-center justify-between">
+            <a href="#" class="text-2xl font-bold title-font text-amber-600 dark:text-amber-300 tracking-wide flex items-center gap-2">
+                <i data-lucide="sparkles" class="w-6 h-6 text-amber-400 animate-bounce"></i>
+                <span>현서 선생님의 교실</span>
+            </a>
+            
+            <!-- Desktop Menu -->
+            <nav class="hidden lg:flex items-center space-x-6 text-sm font-semibold">
+                <a href="#home" class="hover:text-amber-600 dark:hover:text-amber-300 transition-colors flex items-center gap-1"><i data-lucide="home" class="w-4 h-4"></i> 홈</a>
+                <a href="#aboutme" class="hover:text-amber-600 dark:hover:text-amber-300 transition-colors flex items-center gap-1"><i data-lucide="user" class="w-4 h-4"></i> 소개</a>
+                <a href="#philosophy" class="hover:text-amber-600 dark:hover:text-amber-300 transition-colors flex items-center gap-1"><i data-lucide="heart" class="w-4 h-4"></i> 교육관</a>
+                <a href="#growth" class="hover:text-amber-600 dark:hover:text-amber-300 transition-colors flex items-center gap-1"><i data-lucide="trending-up" class="w-4 h-4"></i> 성장 과정</a>
+                <a href="#future-classroom" class="hover:text-amber-600 dark:hover:text-amber-300 transition-colors flex items-center gap-1"><i data-lucide="presentation" class="w-4 h-4"></i> 미래의 교실</a>
+                <a href="#global-educator" class="hover:text-amber-600 dark:hover:text-amber-300 transition-colors flex items-center gap-1"><i data-lucide="globe" class="w-4 h-4"></i> 세계 속의 교사</a>
+                <a href="#contact" class="hover:text-amber-600 dark:hover:text-amber-300 transition-colors flex items-center gap-1"><i data-lucide="mail" class="w-4 h-4"></i> 마음 우체통</a>
+            </nav>
+
+            <!-- Actions & Theme Toggle -->
+            <div class="flex items-center space-x-3">
+                <button id="theme-toggle" class="p-2.5 rounded-full bg-amber-100 hover:bg-amber-200 dark:bg-emerald-800/80 dark:hover:bg-emerald-700 hover:scale-110 active:scale-95 transition-all text-amber-700 dark:text-amber-200" aria-label="테마 변경">
+                    <i data-lucide="sun" class="hidden dark:block w-5 h-5"></i>
+                    <i data-lucide="palette" class="block dark:hidden w-5 h-5"></i>
+                </button>
+                <span class="text-xs font-bold text-amber-800 dark:text-amber-200 hidden sm:inline">칠판 모드</span>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg bg-amber-100 dark:bg-emerald-800 text-amber-700 dark:text-amber-200">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden absolute top-16 left-0 right-0 border-t border-amber-200 dark:border-emerald-800 px-4 pt-2 pb-4 space-y-1 bg-white/95 dark:bg-emerald-900/95 shadow-lg">
+            <a href="#home" class="block py-2.5 px-3 rounded-md hover:bg-amber-50 dark:hover:bg-emerald-800 font-semibold transition-colors">홈</a>
+            <a href="#aboutme" class="block py-2.5 px-3 rounded-md hover:bg-amber-50 dark:hover:bg-emerald-800 font-semibold transition-colors">소개</a>
+            <a href="#philosophy" class="block py-2.5 px-3 rounded-md hover:bg-amber-50 dark:hover:bg-emerald-800 font-semibold transition-colors">교육관</a>
+            <a href="#growth" class="block py-2.5 px-3 rounded-md hover:bg-amber-50 dark:hover:bg-emerald-800 font-semibold transition-colors">성장 과정</a>
+            <a href="#future-classroom" class="block py-2.5 px-3 rounded-md hover:bg-amber-50 dark:hover:bg-emerald-800 font-semibold transition-colors">미래의 교실</a>
+            <a href="#global-educator" class="block py-2.5 px-3 rounded-md hover:bg-amber-50 dark:hover:bg-emerald-800 font-semibold transition-colors">세계 속의 교사</a>
+            <a href="#contact" class="block py-2.5 px-3 rounded-md hover:bg-amber-50 dark:hover:bg-emerald-800 font-semibold transition-colors">마음 우체통</a>
+        </div>
+    </header>
+
+    <!-- Section 1. Home -->
+    <section id="home" class="relative pt-28 pb-16 md:pt-40 md:pb-28 overflow-hidden">
+        <!-- School Doodles Background Effect -->
+        <div class="absolute inset-0 bg-[radial-gradient(#fcd34d_1px,transparent_1.5px)] [background-size:32px_32px] opacity-40 dark:opacity-10"></div>
+        
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Welcome Text -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <span class="inline-flex items-center gap-1.5 py-1 px-3.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-500/10 dark:text-amber-200 mb-4 border border-amber-300 dark:border-amber-500/30">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-500 animate-ping"></span>
+                        아이들의 삶이 단단해지도록, 따뜻한 마음의 도구를 챙겨주는 조력자
+                    </span>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
+                        안녕하세요!<br>
+                        <span class="bg-gradient-to-r from-amber-500 via-orange-400 to-rose-400 bg-clip-text text-transparent title-font">
+                            예비 초등교사 송현서
+                        </span>입니다.
+                    </h1>
+                    <div class="h-8 mb-6 text-lg sm:text-xl text-slate-600 dark:text-amber-100/80 font-medium">
+                        <span id="typing-text" class="border-r-2 border-amber-500 pr-1"></span>
+                    </div>
+                    <p class="text-base sm:text-lg text-slate-600 dark:text-amber-50/70 max-w-lg mx-auto lg:mx-0 mb-8 leading-relaxed">
+                        인생이라는 모험길에 나서는 아이들이 넘어져도 훌훌 털고 일어설 수 있도록, 가시덤불을 만나도 스스로 개척할 수 있도록 단단한 '자아'와 '가치관'의 나침반을 선물하는 교사가 되고 싶습니다.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#aboutme" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-amber-500 text-white font-bold hover:bg-amber-600 hover:scale-[1.03] active:scale-95 transition-all shadow-md shadow-amber-500/25">
+                            <i data-lucide="user" class="w-5 h-5"></i>
+                            선생님 소개 읽어보기
+                        </a>
+                        <a href="#philosophy" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-white text-amber-700 border-2 border-amber-300 dark:bg-emerald-900 dark:text-amber-100 dark:border-emerald-700 hover:bg-amber-50 dark:hover:bg-emerald-800 hover:scale-[1.03] active:scale-95 transition-all font-bold shadow-sm">
+                            교육 가치관 탐색
+                            <i data-lucide="arrow-down" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Teacher Profile Graphic Profile Card -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative group max-w-[340px] w-full">
+                        <div class="absolute -inset-1.5 rounded-3xl bg-gradient-to-r from-amber-400 via-yellow-300 to-emerald-400 opacity-75 blur-md group-hover:opacity-100 transition duration-1000"></div>
+                        <div class="relative paper-morphism p-6 rounded-3xl flex flex-col items-center text-center shadow-xl">
+                            <!-- Custom Friendly Illustration -->
+                            <div class="w-36 h-36 rounded-full overflow-hidden bg-gradient-to-b from-amber-100 via-amber-200 to-emerald-200 p-1 mb-6 relative group-hover:scale-105 transition duration-300 shadow-inner">
+                                <svg class="w-full h-full text-amber-800" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Cute Hair and Cap representation -->
+                                    <path d="M50 15 L20 30 L50 45 L80 30 Z" fill="#d97706" opacity="0.9"/>
+                                    <rect x="47" y="30" width="6" height="20" fill="#d97706"/>
+                                    <!-- Face outline -->
+                                    <circle cx="50" cy="50" r="24" fill="#fed7aa"/>
+                                    <!-- Cute Eyes & Blush & Smile -->
+                                    <circle cx="42" cy="48" r="2.5" fill="#1e293b"/>
+                                    <circle cx="58" cy="48" r="2.5" fill="#1e293b"/>
+                                    <circle cx="39" cy="54" r="3" fill="#f87171" opacity="0.6"/>
+                                    <circle cx="61" cy="54" r="3" fill="#f87171" opacity="0.6"/>
+                                    <path d="M46 56 C46 59 54 59 54 56" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+                                    <!-- Shirt -->
+                                    <path d="M26 82C26 66 35 70 50 70C65 70 74 66 74 82" fill="#d9f99d"/>
+                                    <!-- Yellow flower badge -->
+                                    <circle cx="50" cy="74" r="4" fill="#fbbf24"/>
+                                </svg>
+                            </div>
+                            
+                            <h3 class="text-2xl font-bold title-font text-slate-800 dark:text-amber-100">송현서 (Hyunseo Song)</h3>
+                            <p class="text-sm text-amber-600 dark:text-amber-300 font-bold mb-4">마음의 나침반을 선물하는 교사 🎒</p>
+                            
+                            <!-- Mini Bio Tags -->
+                            <div class="flex flex-wrap gap-2 justify-center mb-6">
+                                <span class="text-xs bg-amber-100/80 dark:bg-emerald-800/80 text-amber-800 dark:text-amber-100 px-3 py-1.5 rounded-full font-bold">🗺️ 회복탄력성 지도</span>
+                                <span class="text-xs bg-amber-100/80 dark:bg-emerald-800/80 text-amber-800 dark:text-amber-100 px-3 py-1.5 rounded-full font-bold">🧭 자기주도적 가치</span>
+                                <span class="text-xs bg-amber-100/80 dark:bg-emerald-800/80 text-amber-800 dark:text-amber-100 px-3 py-1.5 rounded-full font-bold">🌱 다양한 경험 수집</span>
+                            </div>
+
+                            <div class="flex space-x-4 border-t border-amber-100 dark:border-emerald-800 pt-4 w-full justify-center">
+                                <span class="text-xs font-semibold text-slate-500 dark:text-amber-200/60 flex items-center gap-1">
+                                    <i data-lucide="map-pin" class="w-4 h-4 text-rose-400"></i> 서울/경기 초등 예비 교사
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2. About Me -->
+    <section id="aboutme" class="py-20 bg-amber-100/10 dark:bg-emerald-950/20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight title-font">나의 이야기, 그리고 교사의 길</h2>
+                <div class="h-1.5 w-20 bg-amber-400 mx-auto rounded-full mt-4"></div>
+                <p class="text-slate-500 dark:text-amber-200/70 mt-4 leading-relaxed">
+                    꿈이 깊어지는 성장의 과정과, 아이들의 가방 속에 든든한 가치를 채워주기로 결심하게 된 계기를 고백합니다.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <!-- Illustration/Interactive graphic of Childhood-to-Teacher Journey -->
+                <div class="space-y-6">
+                    <div class="paper-morphism p-6 rounded-2xl shadow-sm relative overflow-hidden">
+                        <div class="flex gap-4 items-start">
+                            <div class="p-3 bg-amber-100 dark:bg-emerald-800 rounded-xl text-amber-600 dark:text-amber-300">
+                                <i data-lucide="baby" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg text-amber-900 dark:text-amber-200">호기심 많은 아이의 탐색</h3>
+                                <p class="text-sm text-slate-600 dark:text-amber-100/70 mt-2 leading-relaxed">
+                                    어릴 때 저에게 세상은 온통 모험 가득한 실험실이었습니다. 마음껏 관찰하고, 부딪히며 실수하는 모든 순간이 성장의 거름이 됨을 몸소 체험하며 자랐습니다.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="paper-morphism p-6 rounded-2xl shadow-sm relative overflow-hidden">
+                        <div class="flex gap-4 items-start">
+                            <div class="p-3 bg-sky-100 dark:bg-emerald-800 rounded-xl text-sky-600 dark:text-amber-300">
+                                <i data-lucide="compass" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg text-slate-900 dark:text-amber-200">초등교사라는 나침반의 발견</h3>
+                                <p class="text-sm text-slate-600 dark:text-amber-100/70 mt-2 leading-relaxed">
+                                    누군가 지식을 건넬 때보다, "실패해도 괜찮아, 다른 길을 개척해보자"라며 제 마음의 기둥을 세워준 스승의 한마디에 삶의 방향을 찾았습니다. 그 가치를 돌려주는 교사가 되려 합니다.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Descriptive text -->
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-bold title-font text-amber-600 dark:text-amber-300">
+                        "넘어져도 일어나는 법을 배우는 교실"
+                    </h3>
+                    <p class="text-base text-slate-600 dark:text-amber-50/80 leading-relaxed">
+                        누구나 살면서 고된 오르막이나 뜻하지 않은 가시덤불을 마주합니다. 저 역시 학창 시절과 다양한 탐구 여정에서 수많은 실패와 좌절을 겪었습니다. 그러나 그 실패들이 저를 가로막는 벽이 아닌, 우회하고 극복하는 법을 알려주는 최고의 교과서가 됨을 깨달았습니다.
+                    </p>
+                    <p class="text-base text-slate-600 dark:text-amber-50/80 leading-relaxed">
+                        초등학교 시기는 평생 삶을 주체적으로 헤쳐 갈 정신적 체력과 나침반을 조립하는 가장 결정적인 순간입니다. 아이들이 단단한 정체성을 형성하여 거친 강물 앞에서도 두려워하지 않는 자율적인 주체로 우뚝 서도록 만드는 것이 저의 영광스러운 소명입니다.
+                    </p>
+                    
+                    <div class="pt-4 flex gap-4">
+                        <div class="text-center">
+                            <span class="block text-3xl font-extrabold text-amber-500">250+</span>
+                            <span class="text-xs text-slate-400 dark:text-amber-200/50">멘토링 지원 시간</span>
+                        </div>
+                        <div class="border-r border-amber-200 dark:border-emerald-800"></div>
+                        <div class="text-center">
+                            <span class="block text-3xl font-extrabold text-sky-500">10+</span>
+                            <span class="text-xs text-slate-400 dark:text-amber-200/50">개발 및 활용 교안</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3. 나의 교육관 (My Philosophy with Blackboard) -->
+    <section id="philosophy" class="py-20 bg-emerald-900/10 dark:bg-emerald-950/40 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl sm:text-4xl font-bold title-font">송현서의 교육 가치관</h2>
+                <div class="h-1.5 w-20 bg-amber-400 mx-auto rounded-full mt-4"></div>
+                <p class="text-slate-500 dark:text-amber-200/70 mt-4 text-sm sm:text-base">
+                    인생의 험한 길을 앞둔 아이들에게 필요한 진짜 배움은 무엇일까요? 아래 자석 버튼을 눌러 현서 선생님의 철학을 확인해보세요.
+                </p>
+            </div>
+
+            <!-- Blackboard Component -->
+            <div class="w-full rounded-2xl bg-[#143424] text-[#f3f4f6] font-sans shadow-2xl border-8 border-amber-900 overflow-hidden relative">
+                <!-- Board Trim/Hanger Accent -->
+                <div class="h-2 bg-[#0a1f15] w-full"></div>
+                
+                <!-- Chalkboard Content Area -->
+                <div class="p-6 sm:p-8 min-h-[320px] flex flex-col justify-between" id="board-screen">
+                    <div id="board-chalk-container" class="space-y-4">
+                        <!-- Default view: Educational Values -->
+                        <div class="flex items-center gap-2 text-amber-300 font-bold text-lg mb-2">
+                            <i data-lucide="compass" class="w-5 h-5"></i>
+                            <span>[오늘의 알림장] 삶의 개척 도구를 쥐어주는 교육</span>
+                        </div>
+                        <p class="text-lg leading-relaxed chalk-text font-medium text-slate-100">
+                            "삶은 예측할 수 없기에 위대하고 험난한 모험입니다. 배움이란 아이들이 가시덤불을 만나더라도 좌절을 딛고 스스로 다리를 놓아 나아갈 수 있도록 단단한 가치관과 자아를 선물하는 여정입니다."
+                        </p>
+                        <div class="pt-4 border-t border-emerald-800/50 space-y-2 text-sm text-[#e5e7eb] chalk-text">
+                            <div>📌 <strong class="text-yellow-200">배움의 가치:</strong> 지식 습득을 넘어 실패를 수용하는 적극적 경험</div>
+                            <div>📌 <strong class="text-yellow-200">단단한 기둥:</strong> 비교하지 않고 나만의 고유한 내적 자존감 형성하기</div>
+                        </div>
+                    </div>
+
+                    <!-- Chalk Tray & Sponge -->
+                    <div class="flex justify-between items-end border-t border-emerald-800/60 pt-6 mt-8">
+                        <div class="flex items-center space-x-2 text-xs text-slate-300/80">
+                            <span class="inline-block w-6 h-2 bg-white rounded-sm" title="흰색 분필"></span>
+                            <span class="inline-block w-6 h-2 bg-yellow-200 rounded-sm" title="노란색 분필"></span>
+                            <span class="inline-block w-6 h-2 bg-red-300 rounded-sm" title="분홍색 분필"></span>
+                        </div>
+                        <div class="text-xs bg-[#2f5540] px-3 py-1 rounded-md text-amber-200 border border-emerald-700 flex items-center gap-1 select-none">
+                            <i data-lucide="eraser" class="w-3.5 h-3.5"></i> 칠판 지우개
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Custom Tab Magnets -->
+            <div class="flex flex-wrap justify-center gap-3 mt-6">
+                <button class="magnet-btn py-3 px-5 rounded-xl text-sm font-bold shadow-md transition-all active:scale-95 bg-amber-400 hover:bg-amber-500 text-amber-950 flex items-center gap-1.5" data-action="creed">
+                    <i data-lucide="shield-check" class="w-4 h-4"></i> 🌟 핵심 교육 신념
+                </button>
+                <button class="magnet-btn py-3 px-5 rounded-xl text-sm font-bold shadow-md transition-all active:scale-95 bg-sky-200 hover:bg-sky-300 text-sky-950 flex items-center gap-1.5" data-action="experience-value">
+                    <i data-lucide="gem" class="w-4 h-4"></i> 💎 경험과 자아 형성
+                </button>
+                <button class="magnet-btn py-3 px-5 rounded-xl text-sm font-bold shadow-md transition-all active:scale-95 bg-emerald-200 hover:bg-emerald-300 text-emerald-950 flex items-center gap-1.5" data-action="pioneer">
+                    <i data-lucide="map" class="w-4 h-4"></i> 🧗 개척 도구 챙기기
+                </button>
+                <button class="magnet-btn py-3 px-5 rounded-xl text-sm font-bold shadow-md transition-all active:scale-95 bg-pink-200 hover:bg-pink-300 text-pink-950 flex items-center gap-1.5" data-action="quiz">
+                    <i data-lucide="help-circle" class="w-4 h-4"></i> ❓ 교사 철학 퀴즈
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4. 성장 과정 -->
+    <section id="growth" class="py-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight title-font">교사로 성장해 온 발자취</h2>
+            <div class="h-1.5 w-20 bg-amber-400 mx-auto rounded-full mt-4"></div>
+            <p class="text-slate-500 dark:text-amber-200/70 mt-4 leading-relaxed">
+                아이들에게 더 튼튼하고 온전한 도구를 쥐어주기 위해, 저 자신이 먼저 성장하고 배움을 얻은 길을 소개합니다.
+            </p>
+        </div>
+
+        <!-- Vertical Path Timeline -->
+        <div class="relative border-l-2 border-dashed border-amber-300 dark:border-emerald-700 ml-4 sm:ml-6 md:ml-12 pl-8 space-y-12">
+            
+            <!-- Timeline Item 1: 2026 (Current) -->
+            <div class="relative">
+                <span class="absolute -left-[44px] top-1.5 w-8 h-8 rounded-full bg-amber-500 border-4 border-amber-50 dark:border-emerald-950 flex items-center justify-center text-white shadow">
+                    <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                </span>
+                
+                <div>
+                    <span class="text-xs font-bold tracking-wider text-amber-700 dark:text-amber-300 bg-amber-100/80 dark:bg-amber-500/10 px-2.5 py-1 rounded-md">2026 - 현재</span>
+                    <h3 class="text-xl font-bold mt-2">교육대학교 초등교육과 재학 및 전문성 심화</h3>
+                    <p class="text-slate-500 dark:text-amber-100/60 text-sm mt-1">꿈꾸던 교정에서 미래의 참된 초등교사로서의 기틀을 다지는 시기</p>
+                    <ul class="list-disc list-inside mt-3 space-y-1 text-sm text-slate-600 dark:text-amber-100/80">
+                        <li>초등 교육의 기초 학문 및 교수법 학습 (각 교과 교육과정 및 수업 모형 집중 탐구)</li>
+                        <li>어린이의 신체적·정서적 발달 심리를 분석하고, 학습 동기를 조극하는 다채로운 질문과 피드백 연구</li>
+                        <li>교학상장(敎學相長)의 신념으로 동료 예비 교사들과의 수업 시연 및 교육 현안 세미나 능동적 참여</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Timeline Item 2: 2023 - 2025 -->
+            <div class="relative">
+                <span class="absolute -left-[44px] top-1.5 w-8 h-8 rounded-full bg-sky-400 border-4 border-amber-50 dark:border-emerald-950 flex items-center justify-center text-white shadow">
+                    <i data-lucide="users" class="w-4 h-4"></i>
+                </span>
+                
+                <div>
+                    <span class="text-xs font-bold tracking-wider text-sky-700 dark:text-sky-300 bg-sky-100/80 dark:bg-sky-500/10 px-2.5 py-1 rounded-md">2023 - 2025</span>
+                    <h3 class="text-xl font-bold mt-2">교육 동아리 활동 및 깊이 있는 교육 봉사</h3>
+                    <p class="text-slate-500 dark:text-amber-100/60 text-sm mt-1">다양한 교육적 관점을 넓히고, 아이들과 소통하며 교육의 참뜻을 탐구한 성장 기반</p>
+                    <ul class="list-disc list-inside mt-3 space-y-1 text-sm text-slate-600 dark:text-amber-100/80">
+                        <li>교육 동아리 내 세미나와 학술 모임을 통해 대안 교육, 글로벌 혁신 교육 제도 등 다양한 관점 비교 분석</li>
+                        <li>지역 사회 아동 센터 및 교육 배려 계층 아동들을 위한 정기적인 교육 봉사 실천</li>
+                        <li>아이들의 실제 눈높이와 고민을 직접 관찰하고, 가벼운 실패와 도전을 환영하는 체험 위주의 교안 자체 기획</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Section 5. 미래의 교실 (Future Classroom) -->
+    <section id="future-classroom" class="py-20 bg-amber-100/20 dark:bg-emerald-950/20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight title-font">송현서가 꿈꾸는 미래의 교실</h2>
+                <div class="h-1.5 w-20 bg-amber-400 mx-auto rounded-full mt-4"></div>
+                <p class="text-slate-500 dark:text-amber-200/70 mt-4 leading-relaxed">
+                    교실은 지식을 전달받는 기계적 공간이 아닙니다. 실패와 도전을 환영하고 나만의 가치를 제작하는 따뜻한 미래 기지입니다.
+                </p>
+            </div>
+
+            <!-- Future Classroom Core Pillars Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Pillar 1: Safe Zone -->
+                <div class="paper-morphism p-6 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="p-3 bg-rose-100 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 rounded-2xl">
+                                <i data-lucide="shield" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-lg font-bold">오답이 환영받는 '안전 기지'</h3>
+                        </div>
+                        <p class="text-sm text-slate-500 dark:text-amber-100/60 mb-6 leading-relaxed">
+                            "틀려도 절대 괜찮은 환경"을 선언합니다. 틀린 문제와 실수 속에서 숨겨진 보물을 함께 발견해보고, 상처받지 않고 다시 설계해나가는 튼튼한 복원력의 안식처를 꾸밉니다.
+                        </p>
+                    </div>
+                    <div class="border-t border-amber-100 dark:border-emerald-800/50 pt-4 flex items-center justify-between">
+                        <span class="text-xs font-bold text-amber-600 dark:text-amber-300">#실패축하제</span>
+                        <span class="text-xs font-bold text-amber-600 dark:text-amber-300">#정서적안전망</span>
+                    </div>
+                </div>
+
+                <!-- Pillar 2: Value Workshop -->
+                <div class="paper-morphism p-6 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="p-3 bg-amber-100 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 rounded-2xl">
+                                <i data-lucide="gem" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-lg font-bold">나만의 가치 조립 '마음 작업대'</h3>
+                        </div>
+                        <p class="text-sm text-slate-500 dark:text-amber-100/60 mb-6 leading-relaxed">
+                            친구와의 비교 대신 오직 어제보다 더 성장한 나를 바라봅니다. 매주 마음 대화와 연계된 프로젝트식 탐구 과정을 거쳐 스스로 지향하는 무형의 가치 스티커를 가방에 수집합니다.
+                        </p>
+                    </div>
+                    <div class="border-t border-amber-100 dark:border-emerald-800/50 pt-4 flex items-center justify-between">
+                        <span class="text-xs font-bold text-amber-600 dark:text-amber-300">#자아정체성</span>
+                        <span class="text-xs font-bold text-amber-600 dark:text-amber-300">#스스로나침반</span>
+                    </div>
+                </div>
+
+                <!-- Pillar 3: EdTech Base -->
+                <div class="paper-morphism p-6 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="p-3 bg-sky-100 dark:bg-sky-500/10 text-sky-600 dark:text-sky-400 rounded-2xl">
+                                <i data-lucide="laptop" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-lg font-bold">에듀테크와 연대하는 '협력 탐험대'</h3>
+                        </div>
+                        <p class="text-sm text-slate-500 dark:text-amber-100/60 mb-6 leading-relaxed">
+                            디지털 리터러시를 학습의 단단한 무기로 사용합니다. 태블릿과 스마트 보드를 단순 감상이 아닌 친구들과 지혜를 나누고, 새로운 형태의 해결 지도를 직접 조립하는 수단으로 전환합니다.
+                        </p>
+                    </div>
+                    <div class="border-t border-amber-100 dark:border-emerald-800/50 pt-4 flex items-center justify-between">
+                        <span class="text-xs font-bold text-amber-600 dark:text-amber-300">#디지털도구</span>
+                        <span class="text-xs font-bold text-amber-600 dark:text-amber-300">#공동체시민</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 6. 세계 속의 교사 (Global Educator) -->
+    <section id="global-educator" class="py-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight title-font">세계 속의 교사, 글로벌 시야의 확장</h2>
+            <div class="h-1.5 w-20 bg-amber-400 mx-auto rounded-full mt-4"></div>
+            <p class="text-slate-500 dark:text-amber-200/70 mt-4 leading-relaxed">
+                아이들에게 더 넓은 세상을 다채로운 색감으로 안내하기 위해, 세계의 혁신 교육 제도를 지속적으로 경험하고 넓은 시각을 기르고자 합니다.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+            
+            <!-- Global Target Card 1: Northern Europe -->
+            <div class="paper-morphism p-8 rounded-2xl shadow-sm relative overflow-hidden flex flex-col justify-between">
+                <div>
+                    <span class="inline-block py-1 px-3 bg-amber-100 dark:bg-amber-500/10 text-amber-800 dark:text-amber-200 rounded-full text-xs font-bold mb-4">핀란드 & 덴마크 교육 탐색</span>
+                    <h3 class="text-xl font-bold mb-3 flex items-center gap-2 text-slate-900 dark:text-amber-100">
+                        <i data-lucide="compass" class="w-5 h-5 text-amber-500"></i>
+                        경쟁 없는 연대 교육과 공감의 힘
+                    </h3>
+                    <p class="text-sm text-slate-600 dark:text-amber-100/70 leading-relaxed mb-6">
+                        핀란드의 '모든 아동을 위한 개별 맞춤 교육'과 덴마크의 '공감(Empathy) 의무 수업'을 끊임없이 관찰하고 가공하여 현서 님의 미래 교실에 적용하고자 합니다. 삶은 혼자가 아니라 공동체의 연대를 통해 안전해질 수 있음을 전달하려 합니다.
+                    </p>
+                </div>
+                <div class="flex items-center gap-2 text-xs font-bold text-amber-600 dark:text-amber-300">
+                    <i data-lucide="check-circle" class="w-4 h-4"></i>
+                    글로벌 다원주의 교육관 확립
+                </div>
+            </div>
+
+            <!-- Global Target Card 2: Interactive Education -->
+            <div class="paper-morphism p-8 rounded-2xl shadow-sm relative overflow-hidden flex flex-col justify-between">
+                <div>
+                    <span class="inline-block py-1 px-3 bg-sky-100 dark:bg-sky-500/10 text-sky-800 dark:text-sky-200 rounded-full text-xs font-bold mb-4">다문화 아동의 자아 구축</span>
+                    <h3 class="text-xl font-bold mb-3 flex items-center gap-2 text-slate-900 dark:text-amber-100">
+                        <i data-lucide="globe" class="w-5 h-5 text-sky-500"></i>
+                        다양성을 포용하는 포용 교육
+                    </h3>
+                    <p class="text-sm text-slate-600 dark:text-amber-100/70 leading-relaxed mb-6">
+                        다양한 국적과 언어를 사용하는 아이들이 모인 교실에서도 상호 배움과 연대가 유기적으로 이어나가도록 글로벌 교육 프로그램 및 도구를 탐구 중입니다. 국경을 초월한 자아 존중의 싹을 틔웁니다.
+                    </p>
+                </div>
+                <div class="flex items-center gap-2 text-xs font-bold text-sky-600 dark:text-sky-300">
+                    <i data-lucide="check-circle" class="w-4 h-4"></i>
+                    글로벌 융합 수업 네트워크 설계
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Letters & Contact Section (Styled as Mailbox) -->
+    <section id="contact" class="py-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight title-font">현서 선생님의 마음 우체통</h2>
+            <div class="h-1.5 w-20 bg-amber-400 mx-auto rounded-full mt-4"></div>
+            <p class="text-slate-500 dark:text-amber-200/70 mt-4 leading-relaxed">
+                교육 실습 논의, 협업 제안, 또는 든든한 가치관을 품은 교사 송현서에게 건네는 응원 등 어떤 우편물이든 기쁘게 열어보겠습니다. 아래 편지지에 작성해 주시면 조심히 전달됩니다.
+            </p>
+        </div>
+
+        <!-- Envelope Paper Morphing Contact Form -->
+        <div class="paper-morphism p-8 md:p-10 rounded-3xl shadow-lg relative overflow-hidden">
+            <!-- Decorative stamp look -->
+            <div class="absolute top-4 right-4 w-16 h-16 border-2 border-dashed border-amber-400 rounded flex items-center justify-center bg-amber-50/50 text-amber-600 select-none opacity-80 rotate-12">
+                <i data-lucide="mailbox" class="w-10 h-10"></i>
+            </div>
+
+            <form id="contact-form" class="space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                        <label for="name" class="block text-sm font-bold mb-2 text-slate-700 dark:text-amber-100">보내는 분 이름</label>
+                        <input type="text" id="name" required class="w-full px-4 py-3 rounded-xl border-2 border-amber-200 dark:border-emerald-800 bg-white dark:bg-emerald-900 outline-none focus:ring-2 focus:ring-amber-400 transition-all text-slate-800 dark:text-amber-100" placeholder="홍길동">
+                    </div>
+                    <div>
+                        <label for="email" class="block text-sm font-bold mb-2 text-slate-700 dark:text-amber-100">이메일 주소</label>
+                        <input type="email" id="email" required class="w-full px-4 py-3 rounded-xl border-2 border-amber-200 dark:border-emerald-800 bg-white dark:bg-emerald-900 outline-none focus:ring-2 focus:ring-amber-400 transition-all text-slate-800 dark:text-amber-100" placeholder="gildong@example.com">
+                    </div>
+                </div>
+                
+                <div>
+                    <label for="subject" class="block text-sm font-bold mb-2 text-slate-700 dark:text-amber-100">편지 제목</label>
+                    <input type="text" id="subject" required class="w-full px-4 py-3 rounded-xl border-2 border-amber-200 dark:border-emerald-800 bg-white dark:bg-emerald-900 outline-none focus:ring-2 focus:ring-amber-400 transition-all text-slate-800 dark:text-amber-100" placeholder="자문 및 상담 문의 / 따뜻한 동역 제안">
+                </div>
+
+                <div>
+                    <label for="message" class="block text-sm font-bold mb-2 text-slate-700 dark:text-amber-100">전하고 싶은 이야기</label>
+                    <textarea id="message" rows="5" required class="w-full px-4 py-3 rounded-xl border-2 border-amber-200 dark:border-emerald-800 bg-white dark:bg-emerald-900 outline-none focus:ring-2 focus:ring-amber-400 transition-all text-slate-800 dark:text-amber-100 resize-none" placeholder="따뜻한 응원이나 아이디어를 정성스레 적어주세요..."></textarea>
+                </div>
+
+                <div class="flex justify-end">
+                    <button type="submit" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-amber-500 text-white font-bold hover:bg-amber-600 hover:scale-[1.01] active:scale-95 transition-all shadow-md shadow-amber-500/20">
+                        <i data-lucide="send" class="w-5 h-5"></i>
+                        우체통에 편지 넣기
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Custom Modal/Notification System -->
+    <div id="custom-modal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4">
+        <!-- Overlay -->
+        <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm"></div>
+        <!-- Modal Content Box -->
+        <div class="relative paper-morphism max-w-lg w-full p-6 rounded-3xl shadow-2xl border border-amber-200 dark:border-emerald-800 flex flex-col items-center text-center">
+            <div id="modal-icon-container" class="w-16 h-16 rounded-full flex items-center justify-center mb-4"></div>
+            <h3 id="modal-title" class="text-2xl font-bold mb-3 title-font text-slate-800 dark:text-amber-100"></h3>
+            <p id="modal-description" class="text-sm text-slate-500 dark:text-amber-100/70 mb-6 leading-relaxed text-left max-h-[250px] overflow-y-auto p-2 border-t border-dashed border-amber-200 dark:border-emerald-800"></p>
+            <button id="modal-close-btn" class="w-full py-3 rounded-xl bg-amber-500 text-white font-bold hover:bg-amber-600 active:scale-95 transition-all">
+                확인
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="border-t border-amber-200 dark:border-emerald-800 bg-white/90 dark:bg-emerald-950 transition-colors">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="text-center sm:text-left">
+                <p class="text-xl font-bold title-font text-amber-600 dark:text-amber-300">
+                    🌻 꿈을 키우는 초등교사 송현서
+                </p>
+                <p class="text-xs text-slate-400 mt-2">© 2026 Hyunseo Song. All Rights Reserved. Designed with love.</p>
+            </div>
+            <div class="flex space-x-6 text-slate-500 dark:text-amber-200/50 text-sm font-semibold">
+                <a href="#home" class="hover:text-amber-500 transition-colors">홈</a>
+                <a href="#aboutme" class="hover:text-amber-500 transition-colors">소개</a>
+                <a href="#philosophy" class="hover:text-amber-500 transition-colors">교육관</a>
+                <a href="#growth" class="hover:text-amber-500 transition-colors">일지</a>
+                <a href="#contact" class="hover:text-amber-500 transition-colors">편지함</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Embedded Interactive Script -->
+    <script>
+        // Lucide Icons Initialization
+        lucide.createIcons();
+
+        // 1. 테마 스위처 (칠판 모드 / 라이트 모드 전환)
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+
+        // 2. 모바일 내비게이션 드롭다운 제어
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 3. 타이핑 효과 애니메이션
+        const typingTextElement = document.getElementById('typing-text');
+        const roles = [
+            '삶이라는 위대한 모험길을 떠날 아이들을 지원합니다.',
+            '실패 속에서 무너지지 않고 단단해지는 법을 가르칩니다.',
+            '건강한 자아라는 가장 든든한 무기를 챙겨주려 합니다.',
+            '다정하고 유쾌한 동반자로서 늘 교실에 서 있겠습니다.'
+        ];
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        let typingSpeed = 100;
+
+        function type() {
+            const currentRole = roles[roleIndex];
+            if (isDeleting) {
+                typingTextElement.textContent = currentRole.substring(0, charIndex - 1);
+                charIndex--;
+                typingSpeed = 50;
+            } else {
+                typingTextElement.textContent = currentRole.substring(0, charIndex + 1);
+                charIndex++;
+                typingSpeed = 120;
+            }
+
+            if (!isDeleting && charIndex === currentRole.length) {
+                typingSpeed = 2500; // Wait at full length
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                typingSpeed = 600; // Wait before next line
+            }
+
+            setTimeout(type, typingSpeed);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(type, 800);
+        });
+
+        // 4. 알림 칠판 인터랙티브 제어
+        const magnetButtons = document.querySelectorAll('.magnet-btn');
+        const boardChalkContainer = document.getElementById('board-chalk-container');
+
+        const blackboardContent = {
+            creed: `
+                <div class="flex items-center gap-2 text-amber-300 font-bold text-lg mb-2">
+                    <i data-lucide="shield-check" class="w-5 h-5"></i>
+                    <span>🌻 [송현서의 등대 교육학] 나의 신념</span>
+                </div>
+                <p class="text-base leading-relaxed chalk-text font-medium text-slate-100">
+                    "가르침이란 단순히 가방을 교과 지식으로 가득 채워주는 것이 아닙니다. 거친 폭풍우와 험난한 강물을 만나도 그것을 우회하고 헤쳐 나갈 내면의 튼튼한 복원력을 심어주는 일입니다."
+                </p>
+                <div class="pt-4 border-t border-emerald-800/50 space-y-2 text-xs text-[#e5e7eb] chalk-text">
+                    <div>✏️ <strong>실패의 환대:</strong> 한 번도 넘어지지 않는 것은 불가능하며, 넘어진 뒤 일어나는 힘이 진짜 무기입니다.</div>
+                    <div>✏️ <strong>건강한 자아:</strong> 타인과 속도를 끊임없이 대조하기보다 나다운 주체성과 개성을 사랑하게 가꿉니다.</div>
+                </div>
+            `,
+            'experience-value': `
+                <div class="flex items-center gap-2 text-sky-300 font-bold text-lg mb-2">
+                    <i data-lucide="gem" class="w-5 h-5"></i>
+                    <span>💎 [경험과 가치 형성] 다채로움의 숲</span>
+                </div>
+                <p class="text-base leading-relaxed chalk-text font-medium text-slate-100">
+                    눈으로만 아는 지식은 휩쓸리기 쉽지만, 스스로 시도하고, 가벼운 깨짐을 경험하며 형성한 가치 체계는 평생 마음을 지켜내는 훌륭한 주춧돌이 됩니다.
+                </p>
+                <div class="pt-4 border-t border-emerald-800/50 space-y-2 text-xs text-[#e5e7eb] chalk-text">
+                    <div>🎮 <strong>도전형 학습:</strong> 모험을 떠나는 이야기 속 주인공처럼 주체적으로 도전을 해결하기</div>
+                    <div>🎨 <strong>융합적 창작:</strong> 다양한 상상을 실제 시제품이나 연극, 미술 등 입체적 도구로 도출해내기</div>
+                </div>
+            `,
+            pioneer: `
+                <div class="flex items-center gap-2 text-emerald-300 font-bold text-lg mb-2">
+                    <i data-lucide="map" class="w-5 h-5"></i>
+                    <span>🧗 [개척 도구 챙기기] 가시덤불을 이기는 힘</span>
+                </div>
+                <p class="text-base leading-relaxed chalk-text font-medium text-slate-100">
+                    "가장 위대한 배움은 험지에 도달했을 때 비로소 진가를 발휘합니다." 아이가 마주할 인생의 장벽을 스스로 분석하고 극복하도록, 평상시 든든한 가치 가방을 풍성하게 챙기겠습니다.
+                </p>
+                <div class="pt-4 border-t border-emerald-800/50 space-y-2 text-xs text-[#e5e7eb] chalk-text">
+                    <div>🍀 <strong>실패 일지 적기:</strong> 미완성의 흔적을 아낌없이 기록하고 성장의 마일스톤으로 삼기</div>
+                    <div>💌 <strong>나침반 지지망:</strong> "우리는 너의 등 뒤에서 단단하게 손잡아 줄 안전한 교실"이라는 믿음 주기</div>
+                </div>
+            `,
+            quiz: `
+                <div class="flex items-center gap-2 text-pink-300 font-bold text-lg mb-2">
+                    <i data-lucide="help-circle" class="w-5 h-5"></i>
+                    <span>❓ [미니 교사 철학 퀴즈] 현서 선생님이 바라는 교실은?</span>
+                </div>
+                <p class="text-sm leading-relaxed chalk-text font-semibold text-slate-100 mb-3">
+                    Q. 송현서 선생님이 아이들이 인생의 가시덤불을 마주했을 때 가져 주었으면 하는 생각은?
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <button onclick="checkQuiz(1)" class="py-2 px-2 bg-emerald-800/80 hover:bg-emerald-700 rounded-xl text-[11px] font-bold transition-all text-slate-100">① "어려우니 그냥 포기할래요."</button>
+                    <button onclick="checkQuiz(2)" class="py-2 px-2 bg-emerald-800/80 hover:bg-emerald-700 rounded-xl text-[11px] font-bold transition-all text-slate-100">② "이건 성장을 돕는 멋진 디딤돌이야!"</button>
+                    <button onclick="checkQuiz(3)" class="py-2 px-2 bg-emerald-800/80 hover:bg-emerald-700 rounded-xl text-[11px] font-bold transition-all text-slate-100">③ "시험 100점만 맞으면 해결돼."</button>
+                </div>
+            `
+        };
+
+        magnetButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const action = btn.getAttribute('data-action');
+                
+                btn.classList.add('animate-bounce');
+                setTimeout(() => { btn.classList.remove('animate-bounce'); }, 1000);
+
+                if (blackboardContent[action]) {
+                    boardChalkContainer.style.opacity = '0';
+                    setTimeout(() => {
+                        boardChalkContainer.innerHTML = blackboardContent[action];
+                        boardChalkContainer.style.opacity = '1';
+                        lucide.createIcons();
+                    }, 200);
+                }
+            });
+        });
+
+        // Interactive micro-quiz handler
+        function checkQuiz(choice) {
+            let title = "", desc = "", success = true;
+            if (choice === 1) {
+                title = "아쉬운 오답 시도!";
+                desc = "인생은 험할 수 있지만, 포기하기엔 아이들이 가진 가능성의 배낭이 너무나 무겁고 단단해요. 정답은 ②번입니다!";
+                success = false;
+            } else if (choice === 2) {
+                title = "빛나는 정답입니다! 🎉";
+                desc = "딩동댕! 가시덤불이나 높은 절벽을 만났을 때, 그것을 배움의 위대한 도구이자 기회로 뒤집어 생각할 수 있는 마음을 챙겨주는 일! 그것이 송현서 교사가 가닿고자 하는 교육의 종착지입니다.";
+                success = true;
+            } else {
+                title = "아쉬운 오답 시도!";
+                desc = "점수와 일시적인 결과물은 인생의 큰 파도를 넘겨주지 못해요. 스스로 가치관을 조립해 가로막는 장애물을 디딤돌로 넘기는 태도가 핵심입니다. 정답은 ②번이에요!";
+                success = false;
+            }
+            openModal(title, desc, success);
+        }
+
+        // 5. 커스텀 모달 다이얼로그 제어
+        const customModal = document.getElementById('custom-modal');
+        const modalIconContainer = document.getElementById('modal-icon-container');
+        const modalTitle = document.getElementById('modal-title');
+        const modalDescription = document.getElementById('modal-description');
+        const modalCloseBtn = document.getElementById('modal-close-btn');
+
+        function openModal(title, description, isSuccess = true) {
+            modalTitle.textContent = title;
+            modalDescription.textContent = description;
+            
+            if (isSuccess) {
+                modalIconContainer.className = "w-16 h-16 rounded-full flex items-center justify-center mb-4 bg-amber-100 text-amber-600 dark:bg-amber-500/10 dark:text-amber-400";
+                modalIconContainer.innerHTML = `<i data-lucide="sparkles" class="w-10 h-10"></i>`;
+            } else {
+                modalIconContainer.className = "w-16 h-16 rounded-full flex items-center justify-center mb-4 bg-sky-100 text-sky-600 dark:bg-sky-500/10 dark:text-sky-400";
+                modalIconContainer.innerHTML = `<i data-lucide="help-circle" class="w-10 h-10"></i>`;
+            }
+
+            customModal.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        modalCloseBtn.addEventListener('click', () => {
+            customModal.classList.add('hidden');
+        });
+
+        // 6. 우체통 편지 폼 접수 시뮬레이터
+        const contactForm = document.getElementById('contact-form');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const nameInput = document.getElementById('name').value;
+            const emailInput = document.getElementById('email').value;
+            const subjectInput = document.getElementById('subject').value;
+
+            const modalDesc = `정말 감사합니다, ${nameInput}님! 전해주신 정성 어린 편지(제목: ${subjectInput})가 송현서 예비교사의 마음 우체통으로 안전하게 접수되었습니다. 적어주신 소중한 연락처(${emailInput})를 통해 곧 따뜻하게 소통하겠습니다. 행복하고 단단한 하루 보내세요! 💌`;
+            
+            openModal("편지 수신 완료!", modalDesc, true);
+            contactForm.reset();
+        });
+    </script>
+</body>
+</html>
